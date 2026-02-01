@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Simple SVG Drawing</title>
+  <style>
+    svg { border:1px solid #000; cursor:crosshair; }
+  </style>
+</head>
+<body>
+  <svg id="canvas" width="500" height="300"></svg>
+
+  <script>
+    const svg = document.getElementById('canvas');
+    let draw = false, path;
+
+    svg.onmousedown = e => {
+      draw = true;
+      path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d', `M${e.offsetX},${e.offsetY}`);
+      path.setAttribute('stroke', 'black');
+      path.setAttribute('fill', 'none');
+      svg.appendChild(path);
+    };
+
+    svg.onmousemove = e => {
+      if(!draw) return;
+      path.setAttribute('d', path.getAttribute('d') + ` L${e.offsetX},${e.offsetY}`);
+    };
+
+    svg.onmouseup = () => draw = false;
+    svg.onmouseleave = () => draw = false;
+  </script>
+</body>
+</html>
